@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: fundsroom_erp
+    ports:
+      - "5432:5432"
+    volumes:
+      - fundsroom_pg:/var/lib/postgresql/data
+volumes:
+  fundsroom_pg:

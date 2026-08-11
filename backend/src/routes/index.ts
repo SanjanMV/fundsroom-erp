@@ -1,0 +1,10 @@
+import {Router} from 'express';import {login,register,pending,approve,reject} from '../controllers/auth.js';import * as customers from '../controllers/customers.js';import * as products from '../controllers/products.js';import * as challans from '../controllers/challans.js';import * as dashboard from '../controllers/dashboard.js';import {authenticate,authorize} from '../middleware/auth.js';
+const r=Router();
+r.post('/auth/login',login);r.post('/auth/register',register);
+r.use(authenticate);
+r.get('/users/pending',authorize('ADMIN'),pending);r.post('/users/:id/approve',authorize('ADMIN'),approve);r.post('/users/:id/reject',authorize('ADMIN'),reject);
+r.get('/dashboard/stats',dashboard.stats);
+r.get('/customers',customers.list);r.get('/customers/:id',customers.get);r.post('/customers',authorize('ADMIN','SALES'),customers.create);r.patch('/customers/:id',authorize('ADMIN','SALES'),customers.update);r.post('/customers/:id/followups',authorize('ADMIN','SALES'),customers.followup);
+r.get('/products',products.list);r.get('/products/:id',products.get);r.post('/products',authorize('ADMIN','WAREHOUSE'),products.create);r.patch('/products/:id',authorize('ADMIN','WAREHOUSE'),products.update);r.post('/products/:id/stock-movements',authorize('ADMIN','WAREHOUSE'),products.movement);
+r.get('/challans',challans.list);r.get('/challans/:id',challans.get);r.post('/challans',authorize('ADMIN','SALES'),challans.create);r.post('/challans/:id/confirm',authorize('ADMIN','SALES'),challans.confirm);r.post('/challans/:id/cancel',authorize('ADMIN','SALES'),challans.cancel);
+export default r;
